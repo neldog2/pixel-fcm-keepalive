@@ -1,0 +1,5 @@
+runs/
+ui/
+*.png
+bh_*.txt
+__pycache__/
