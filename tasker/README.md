@@ -6,7 +6,7 @@ context in Tasker afterwards.
 
 - **`FCM_Keepalive.prf.xml`** (use this one): the profile with its task. Importing **adds** it to your existing
   Tasker setup: copy the file to the phone, then in Tasker long-press the **PROFILES** tab → **Import Profile** → pick the file.
-  The profile may arrive disabled; switch it on.
+  Tasker shows a "review imported items" warning; the profile arrives switched on.
 - `fcm-keepalive.xml`: a full Tasker data backup (⋮ → Data → Restore). Restore **replaces your whole Tasker
   configuration**, so only use it on a phone with nothing else in Tasker.
 
@@ -38,18 +38,21 @@ Or build it by hand from the steps below.
 The GcmService dump (see the top-level README) should show a `Sent Client HB` / `Received Client HB Ack` pair at the same times.
 
 ## Importing or exporting with adb (no root)
-Tasker needs storage access (and for profile export, also photo/media read) to read or write these files. Revoking a
+Tasker needs storage access plus the photo, video and audio read permissions to import or export these files
+(on the phone it prompts for each; tested 2026-12-18 with Tasker 6.7.9 on Android 17). Revoking a
 permission kills Tasker, so back out of Tasker (BACK until another app is in front) before revoking; it restarts
 its monitor by itself.
 ```sh
 P=net.dinglisch.android.taskerm
 adb push FCM_Keepalive.prf.xml /sdcard/Download/
 adb shell appops set $P MANAGE_EXTERNAL_STORAGE allow
+for m in IMAGES VIDEO AUDIO; do adb shell pm grant $P android.permission.READ_MEDIA_$m; done
 # Tasker: long-press PROFILES tab → Import Profile → Download/FCM_Keepalive.prf.xml ; then BACK out of Tasker
 adb shell appops set $P MANAGE_EXTERNAL_STORAGE default
+for m in IMAGES VIDEO AUDIO; do adb shell pm revoke $P android.permission.READ_MEDIA_$m; done
 adb shell rm /sdcard/Download/FCM_Keepalive.prf.xml
 ```
-To export the profile: grant the above plus `pm grant $P android.permission.READ_MEDIA_IMAGES`, long-press the
+To export the profile: same grants, long-press the
 profile → ⋮ → Export → XML to Storage (it lands in /sdcard/Tasker/profiles/ and opens a share sheet: press BACK),
 pull the file, then revoke (`pm revoke ...`, `appops ... default`) and delete it.
 Full backup: ⋮ → Data → Backup (say No to Google Drive) → /sdcard/Tasker/configs/user/backup.xml.
