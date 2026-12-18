@@ -20,7 +20,7 @@ The scripts here show the problem, check the fix, and collect evidence.
 
 ## The fix (Tasker)
 
-See [`tasker/README.md`](tasker/README.md). In short: every 3 minutes, when not on home Wi-Fi, broadcast
+See [`tasker/README.md`](tasker/README.md); import `tasker/FCM_Keepalive.prf.xml` from Tasker's PROFILES tab. In short: every 3 minutes, when not on home Wi-Fi, broadcast
 `com.google.android.intent.action.MCS_HEARTBEAT` (makes Google Play services send a heartbeat now) and hold a
 7 s partial wakelock. Tasker → Preferences → Monitor → **Reliable Alarms = Never**.
 Also set Signal (and any app that fetches after a push) to battery **Unrestricted**: a high-priority push only
@@ -39,7 +39,7 @@ arriving in 2–4 s, and no measurable battery cost (~41–44 mAh/h screen off, 
 
 | Path | Runs on | What |
 |---|---|---|
-| `tasker/` | phone | Tasker export of the fix + setup notes |
+| `tasker/` | phone | Tasker profile export (`FCM_Keepalive.prf.xml`, import this), full backup, setup notes |
 | `phone/fcmlog.sh` | phone (adb shell, detached) | Long-running logger that keeps going unplugged: push-socket state, probes, signal, power/doze state, GMS event log |
 | `phone/forcer.sh` | phone | Optional: force deep doze whenever unplugged + screen off ≥60 s |
 | `host/natprobe.py` | PC, cabled | Bisect the carrier's idle timeout |

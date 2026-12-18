@@ -1,0 +1,53 @@
+<TaskerData sr="" dvi="1" tv="6.7.9">
+	<Profile sr="prof2" ve="2">
+		<cdate>1797290607872</cdate>
+		<edate>1797461062027</edate>
+		<flags>9</flags>
+		<id>2</id>
+		<mid0>3</mid0>
+		<nme>FCM Keepalive</nme>
+		<Time sr="con0">
+			<fh>-1</fh>
+			<fm>-1</fm>
+			<rep>2</rep>
+			<repval>3</repval>
+			<th>-1</th>
+			<tm>-1</tm>
+		</Time>
+		<State sr="con1" ve="2">
+			<code>160</code>
+			<pin>true</pin>
+			<Str sr="arg0" ve="3">YOUR-HOME-SSID/YOUR-HOME-SSID-2.4G</Str>
+			<Str sr="arg1" ve="3"/>
+			<Str sr="arg2" ve="3"/>
+			<Int sr="arg3" val="2"/>
+			<Int sr="arg4" val="1"/>
+		</State>
+	</Profile>
+	<Task sr="task3">
+		<cdate>1797290637286</cdate>
+		<edate>1797460555154</edate>
+		<id>3</id>
+		<nme>FCM Heartbeat</nme>
+		<pri>6</pri>
+		<Action sr="act0" ve="7">
+			<code>877</code>
+			<Str sr="arg0" ve="3">com.google.android.intent.action.MCS_HEARTBEAT</Str>
+			<Int sr="arg1" val="0"/>
+			<Str sr="arg2" ve="3"/>
+			<Str sr="arg3" ve="3"/>
+			<Str sr="arg4" ve="3"/>
+			<Str sr="arg5" ve="3"/>
+			<Str sr="arg6" ve="3"/>
+			<Str sr="arg7" ve="3"/>
+			<Str sr="arg8" ve="3"/>
+			<Int sr="arg9" val="0"/>
+		</Action>
+		<Action sr="act1" ve="7">
+			<code>474</code>
+			<Str sr="arg0" ve="3">pm=context.getSystemService("power");wl=pm.newWakeLock(1,"tasker:fcmhb");wl.acquire(7000L);</Str>
+			<Str sr="arg1" ve="3"/>
+			<Int sr="arg2" val="1"/>
+		</Action>
+	</Task>
+</TaskerData>

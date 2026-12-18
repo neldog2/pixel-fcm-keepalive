@@ -56,7 +56,7 @@
 		</Action>
 		<Action sr="act1" ve="7">
 			<code>474</code>
-			<Str sr="arg0" ve="3">pm=context. getSystemService("power");wl=pm. newWakeLock(1,"tasker:fcmhb");wl. acquire(7000L);</Str>
+			<Str sr="arg0" ve="3">pm=context.getSystemService("power");wl=pm.newWakeLock(1,"tasker:fcmhb");wl.acquire(7000L);</Str>
 			<Str sr="arg1" ve="3"/>
 			<Int sr="arg2" val="1"/>
 		</Action>
